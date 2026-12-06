@@ -385,7 +385,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
         if (done) break;
         parts.push(value); got += value.length;
         barfill.style.width = Math.min(100, got / total * 100).toFixed(1) + '%';
-        loadtxt.textContent = (got / 1048576).toFixed(1) + ' of ' + (total / 1048576).toFixed(1) + ' MB';
+        const full = Math.max(total, 24.7e6);   // the server may compress in transit, so its size can be below the real file's
+        barfill.style.width = Math.min(100, got / full * 100).toFixed(1) + '%';
+        loadtxt.textContent = Math.min(100, Math.round(got / full * 100)) + '% loaded';
       }
       const buf = new Uint8Array(got); let o = 0;
       for (const p of parts) { buf.set(p, o); o += p.length; }
