@@ -54,7 +54,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 <img id="photo" alt="Full-quality render of the model from this view">
 <header id="title" class="panel">
   <h1>Liberty Chowk, Lahore</h1>
-  <p>3D model of the roundabout and Main Boulevard Gulberg, with the Danedar Ice Tea activation</p>
+  <p>3D model of the roundabout and Main Boulevard Gulberg, with the Tapal Ice Tea activation</p>
 </header>
 <aside id="help" class="panel"><b>Drag</b> to turn &middot; <b>Scroll / pinch</b> to zoom<br><b>Right-drag / two fingers</b> to move</aside>
 <nav id="views" class="panel" aria-label="Camera views" hidden>
@@ -66,7 +66,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
   <span class="sep" aria-hidden="true"></span>
   <button data-cam="LC_Cam_ActDrone" aria-pressed="false">Activation overview</button>
   <button data-cam="LC_Cam_ActBottles" aria-pressed="false">Giant bottles</button>
-  <button data-cam="LC_Cam_ActLandmark" aria-pressed="false">LIBERTY sign</button>
+  <button data-cam="LC_Cam_ActLandmark" aria-pressed="false">TAPAL ICE TEA sign</button>
   <button data-cam="LC_Cam_ActIsland" aria-pressed="false">Pour sculpture</button>
   <button data-cam="LC_Cam_ActMarket" aria-pressed="false">Chill Zone</button>
   <button data-cam="LC_Cam_ActBlvd" aria-pressed="false">Pole banners</button>
@@ -385,7 +385,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
         const { done, value } = await reader.read();
         if (done) break;
         parts.push(value); got += value.length;
-        const full = Math.max(total, 23692012);   // the server may compress in transit, so its size can be below the real file's
+        const full = Math.max(total, 23596364);   // the server may compress in transit, so its size can be below the real file's
         barfill.style.width = Math.min(100, got / full * 100).toFixed(1) + '%';
         loadtxt.textContent = Math.min(100, Math.round(got / full * 100)) + '% loaded';
       }
