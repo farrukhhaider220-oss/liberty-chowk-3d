@@ -64,6 +64,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
   <button data-cam="LC_Cam_Street" aria-pressed="false">Street</button>
   <button data-cam="LC_Cam_DroneTop" aria-pressed="false">From above</button>
   <span class="sep" aria-hidden="true"></span>
+  <button data-cam="LC_Cam_Ambassador" aria-pressed="false">Ambassador billboard</button>
+  <button data-cam="LC_Cam_Ambassador2" aria-pressed="false">Ambassador billboard 2</button>
   <button data-cam="LC_Cam_ActDrone" aria-pressed="false">Activation overview</button>
   <button data-cam="LC_Cam_ActBottles" aria-pressed="false">Giant bottles</button>
   <button data-cam="LC_Cam_ActLandmark" aria-pressed="false">TAPAL ICE TEA sign</button>
@@ -85,7 +87,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-  const MODEL_URL = 'model-amb.glb';
+  const MODEL_URL = 'model-amb2.glb';
   const stage = document.getElementById('stage');
   const barfill = document.getElementById('barfill'), loadtxt = document.getElementById('loadtxt');
   const loadBox = document.getElementById('load'), views = document.getElementById('views'), note = document.getElementById('note');
@@ -150,7 +152,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
   const PHOTOS = { LC_Cam_Drone: 'photos/drone.jpg', LC_Cam_IslandView: 'photos/island.jpg',
     LC_Cam_Blvd: 'photos/blvd.jpg', LC_Cam_Street: 'photos/street.jpg',
     LC_Cam_DroneTop: 'photos/top.jpg',
-    LC_Cam_ActIsland: 'photos/act_pour.jpg', LC_Cam_ActMarket: 'photos/act_chill.jpg',
+    LC_Cam_ActIsland: 'photos/act_pour.jpg', LC_Cam_Ambassador: 'photos/amb_a.jpg', LC_Cam_Ambassador2: 'photos/amb_b.jpg', LC_Cam_ActMarket: 'photos/act_chill.jpg',
     LC_Cam_ActBlvd: 'photos/act_banners.jpg', LC_Cam_ActDrone: 'photos/act_overview.jpg',
     LC_Cam_ActLandmark: 'photos/act_sign.jpg', LC_Cam_ActBottles: 'photos/act_bottles.jpg' };
   const photo = document.getElementById('photo'), photoBtn = document.getElementById('photoBtn');
@@ -385,7 +387,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
         const { done, value } = await reader.read();
         if (done) break;
         parts.push(value); got += value.length;
-        const full = Math.max(total, 23358532);   // the server may compress in transit, so its size can be below the real file's
+        const full = Math.max(total, 23192556);   // the server may compress in transit, so its size can be below the real file's
         barfill.style.width = Math.min(100, got / full * 100).toFixed(1) + '%';
         loadtxt.textContent = Math.min(100, Math.round(got / full * 100)) + '% loaded';
       }
