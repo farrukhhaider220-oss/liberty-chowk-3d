@@ -3,20 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapal Ice Tea — Ae Ha DUBARA at Liberty Chowk</title>
-<meta name="claude:search" content="An interactive 3D model of Liberty Chowk in Lahore with a Tapal Ice Tea brand activation: a building wrap with a 3D bottle, rooftop letters, 3D-extension billboards, an ice-bucket sculpture, a fridge-shaped sampling kiosk, selfie letters and pole banners. Drag to orbit, zoom and jump between camera views, with full-quality renders for each. Maroon and gold activation on a realistic city model.">
+<title>Liberty Chowk 3D Model</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a confident activation walkthrough, the model does the talking
-   IDEA: Liberty Chowk taken over by Tapal, seen through labelled camera stops
+/* VOICE: calm presentation of a city model, the model does the talking
+   IDEA: an architect's site model on a viewing table, with labelled camera stops
    PICTURE: the live 3D model itself, full bleed, under a slim title bar
-   COLOUR and TYPE: Tapal maroon accent on glass panels; Archivo
+   COLOUR and TYPE: Lahore brick red accent on charcoal glass panels over a hazy evening sky; Archivo
    LAYOUT: viewer fills the screen; title top-left, view stops along the bottom, help top-right */
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#15171a);--ink:light-dark(#1b1d20,#eef0f2);
   --panel:light-dark(rgba(255,255,255,.86),rgba(21,23,26,.82));--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));
-  --accent:#8f1d2c;--accent-ink:#fff;--muted:light-dark(#5a5f66,#a9afb6)}
+  --accent:#b5452a;--accent-ink:#fff;--muted:light-dark(#5a5f66,#a9afb6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -47,7 +46,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 #load p{margin:10px 0 0;font-size:14px;color:var(--muted)}
 #note{left:14px;bottom:16px;padding:8px 12px;font-size:13px;color:var(--muted);max-width:300px}
 @media(max-width:760px){#help{display:none}#note{display:none}#title{right:14px}#views button{font-size:13px;min-height:36px;padding:0 8px}#views{gap:2px;padding:4px}#title p{display:none}}
-@media(max-width:1180px){#note{display:none}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -55,21 +53,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 <div id="stage" aria-label="Interactive 3D model of Liberty Chowk"></div>
 <img id="photo" alt="Full-quality render of the model from this view">
 <header id="title" class="panel">
-  <h1>Tapal Ice Tea &middot; Ae Ha DUBARA</h1>
-  <p>Liberty Chowk, Lahore &middot; 3D brand activation concept</p>
+  <h1>Liberty Chowk, Lahore</h1>
+  <p>3D model of the roundabout and Main Boulevard Gulberg, with the Tapal Ice Tea activation</p>
 </header>
 <aside id="help" class="panel"><b>Drag</b> to turn &middot; <b>Scroll / pinch</b> to zoom<br><b>Right-drag / two fingers</b> to move</aside>
 <nav id="views" class="panel" aria-label="Camera views" hidden>
-  <button data-cam="TP_Cam_Overview" aria-pressed="true">Overview</button>
-  <button data-cam="TP_Cam_Tower" aria-pressed="false">Building wrap</button>
-  <button data-cam="TP_Cam_Billboard" aria-pressed="false">3D billboard</button>
-  <button data-cam="TP_Cam_Bucket" aria-pressed="false">Ice bucket</button>
-  <button data-cam="TP_Cam_Fridge" aria-pressed="false">Tapal fridge</button>
-  <button data-cam="TP_Cam_Letters" aria-pressed="false">DUBARA letters</button>
-  <button data-cam="TP_Cam_Top" aria-pressed="false">Island from above</button>
-  <span class="sep" aria-hidden="true"></span>
-  <button data-cam="LC_Cam_Drone" aria-pressed="false">Drone</button>
+  <button data-cam="LC_Cam_Drone" aria-pressed="true">Drone</button>
+  <button data-cam="LC_Cam_IslandView" aria-pressed="false">Island</button>
+  <button data-cam="LC_Cam_Blvd" aria-pressed="false">Boulevard</button>
   <button data-cam="LC_Cam_Street" aria-pressed="false">Street</button>
+  <button data-cam="LC_Cam_DroneTop" aria-pressed="false">From above</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button data-cam="LC_Cam_ActDrone" aria-pressed="false">Activation overview</button>
+  <button data-cam="LC_Cam_ActBottles" aria-pressed="false">Giant bottles</button>
+  <button data-cam="LC_Cam_ActLandmark" aria-pressed="false">TAPAL ICE TEA sign</button>
+  <button data-cam="LC_Cam_ActIsland" aria-pressed="false">Pour sculpture</button>
+  <button data-cam="LC_Cam_ActMarket" aria-pressed="false">Chill Zone</button>
+  <button data-cam="LC_Cam_ActBlvd" aria-pressed="false">Pole banners</button>
   <span class="sep" aria-hidden="true"></span>
   <button id="photoBtn" aria-pressed="false">Full-quality picture</button>
 </nav>
@@ -77,7 +77,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 <section id="load" class="panel" role="status" aria-live="polite">
   <h2>Loading the model&hellip;</h2>
   <div class="bar"><i id="barfill"></i></div>
-  <p id="loadtxt">Starting download (about 21 MB)</p>
+  <p id="loadtxt">Starting download (about 23 MB)</p>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -85,7 +85,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-  const MODEL_URL = 'model-dubara.glb';
+  const MODEL_URL = 'model.glb';
   const stage = document.getElementById('stage');
   const barfill = document.getElementById('barfill'), loadtxt = document.getElementById('loadtxt');
   const loadBox = document.getElementById('load'), views = document.getElementById('views'), note = document.getElementById('note');
@@ -147,8 +147,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 
   const stops = {};
   let anim = null;
-  const PHOTOS = { TP_Cam_Overview: 'photos/overview.jpg', TP_Cam_Tower: 'photos/building.jpg', TP_Cam_Billboard: 'photos/billboard.jpg',
-    TP_Cam_Bucket: 'photos/bucket.jpg', TP_Cam_Fridge: 'photos/fridge.jpg', TP_Cam_Letters: 'photos/letters.jpg', TP_Cam_Top: 'photos/island_top.jpg' };
+  const PHOTOS = { LC_Cam_Drone: 'photos/drone.jpg', LC_Cam_IslandView: 'photos/island.jpg',
+    LC_Cam_Blvd: 'photos/blvd.jpg', LC_Cam_Street: 'photos/street.jpg',
+    LC_Cam_DroneTop: 'photos/top.jpg',
+    LC_Cam_ActIsland: 'photos/act_pour.jpg', LC_Cam_ActMarket: 'photos/act_chill.jpg',
+    LC_Cam_ActBlvd: 'photos/act_banners.jpg', LC_Cam_ActDrone: 'photos/act_overview.jpg',
+    LC_Cam_ActLandmark: 'photos/act_sign.jpg', LC_Cam_ActBottles: 'photos/act_bottles.jpg' };
   const photo = document.getElementById('photo'), photoBtn = document.getElementById('photoBtn');
   let current = null, photoOn = false;
   const showPhoto = () => {
@@ -158,7 +162,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
   };
   photoBtn.addEventListener('click', () => {
     photoOn = !photoOn; photoBtn.setAttribute('aria-pressed', String(photoOn));
-    if (photoOn && !current) goTo('TP_Cam_Overview'); else showPhoto();
+    if (photoOn && !current) goTo('LC_Cam_Drone'); else showPhoto();
   });
   const goTo = (name, instant) => {
     const s = stops[name];
@@ -187,7 +191,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
     LC_RickshawPaint: ['#2f8a3a', 0.5], LC_Clothes: ['#56698c', 0.9],
     LC_Billboard: ['#c9503a', 0.5, '#4a1a10'], LC_PoleBanner: ['#d6473a', 0.5, '#5a1a12'],
     LC_Facade: ['#dcc9a8', 0.85, '#000000'], LC_Roof: ['#cfc6b8', 0.9], LC_Roof_001: ['#cfc6b8', 0.9],
-    
+    '60_tea_pet': ['#6b2a0c', 0.12], '60_ice': ['#d8ecf3', 0.08],
     '40_bark': ['#5b4a3a', 0.95], '40_leaf': ['#6c7f3f', 0.9], '30_glass': ['#61768a', 0.25], '10_edging': ['#a39b8a', 0.9],
     '10_wall_cream': ['#d6c9ad', 0.9], '10_wall_white': ['#e2ddd2', 0.9], '10_wall_grey': ['#a7a39b', 0.9],
     '10_wall_brick': ['#8c4a34', 0.9], '10_wall_ochre': ['#b58a4c', 0.9], '10_gate_black': ['#1e1e1e', 0.6],
@@ -316,12 +320,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
     const out = new THREE.Group();
     for (const list of groups.values()) {
       const first = list[0];
-      const big = (first.name.startsWith('LC_') && !/Poles|Cables/.test(first.name)) || /^TP_banner/.test(first.name);
+      const big = first.name.startsWith('LC_') && !/Poles|Cables/.test(first.name);
       if (list.length < 3) {
         for (const m of list) {
           const c = new THREE.Mesh(m.geometry, m.material);
           c.matrixAutoUpdate = false; c.matrix.copy(m.matrixWorld);
-          c.castShadow = !/Ground|Areas|Roads|Markings|Sidewalks|Median|TP_banner/.test(m.name);
+          c.castShadow = !/Ground|Areas|Roads|Markings|Sidewalks|Median/.test(m.name);
           c.receiveShadow = true;
           out.add(c);
         }
@@ -344,7 +348,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
     gltf.scene.updateMatrixWorld(true);
     for (const cam of gltf.cameras || []) {
       let name = cam.name || (cam.parent && cam.parent.name) || '';
-      if (!/_Cam_/.test(name) && cam.parent) name = cam.parent.name;
+      if (!name.startsWith('LC_Cam') && cam.parent) name = cam.parent.name;
       const pos = new THREE.Vector3(), dir = new THREE.Vector3();
       cam.getWorldPosition(pos); cam.getWorldDirection(dir);
       let dist = dir.y < -0.05 ? -pos.y / dir.y : 120;
@@ -365,7 +369,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
       fixMaterials(gltf.scene);
       scene.add(instance(gltf.scene));
       loadBox.hidden = true; views.hidden = false; note.hidden = false;
-      if (stops.TP_Cam_Overview) goTo('TP_Cam_Overview', true);
+      if (stops.LC_Cam_Drone) goTo('LC_Cam_Drone', true);
       for (const b of views.querySelectorAll('button[data-cam]')) if (!stops[b.dataset.cam]) b.hidden = true;
     }, (err) => fail('The model file could not be read: ' + (err && err.message ? err.message : 'unknown error')));
   };
@@ -381,7 +385,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
         const { done, value } = await reader.read();
         if (done) break;
         parts.push(value); got += value.length;
-        const full = Math.max(total, 21169364);   // the server may compress in transit, so its size can be below the real file's
+        const full = Math.max(total, 23596364);   // the server may compress in transit, so its size can be below the real file's
         barfill.style.width = Math.min(100, got / full * 100).toFixed(1) + '%';
         loadtxt.textContent = Math.min(100, Math.round(got / full * 100)) + '% loaded';
       }

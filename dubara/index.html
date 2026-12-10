@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapal Ice Tea — Ae Ha DUBARA at Liberty Chowk</title>
+<meta name="claude:search" content="An interactive 3D model of Liberty Chowk in Lahore with a Tapal Ice Tea brand activation: a building wrap with a 3D bottle, rooftop letters, 3D-extension billboards, an ice-bucket sculpture, a fridge-shaped sampling kiosk, selfie letters and pole banners. Drag to orbit, zoom and jump between camera views, with full-quality renders for each. Maroon and gold activation on a realistic city model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident activation walkthrough, the model does the talking
+   IDEA: Liberty Chowk taken over by Tapal, seen through labelled camera stops
+   PICTURE: the live 3D model itself, full bleed, under a slim title bar
+   COLOUR and TYPE: Tapal maroon accent on glass panels; Archivo
+   LAYOUT: viewer fills the screen; title top-left, view stops along the bottom, help top-right */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#15171a);--ink:light-dark(#1b1d20,#eef0f2);
+  --panel:light-dark(rgba(255,255,255,.86),rgba(21,23,26,.82));--line:light-dark(rgba(0,0,0,.12),rgba(255,255,255,.14));
+  --accent:#8f1d2c;--accent-ink:#fff;--muted:light-dark(#5a5f66,#a9afb6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;background:linear-gradient(#9fb8cf,#d9d2c4 70%,#cbbfa8)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+#title{top:14px;left:14px;padding:12px 16px;max-width:min(440px,calc(100vw - 28px))}
+#title h1{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.05;font-weight:800;text-wrap:balance}
+#title p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+#help{top:14px;right:14px;padding:10px 14px;font-size:13px;color:var(--muted);line-height:1.45}
+#help b{color:var(--ink);font-weight:600}
+#views{left:50%;bottom:16px;transform:translateX(-50%);padding:6px;display:flex;gap:6px;flex-wrap:wrap;
+  justify-content:center;max-width:calc(100vw - 24px)}
+#views button{font:600 14px Archivo,system-ui,sans-serif;min-height:40px;padding:0 11px;border-radius:10px;
+  border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+#views button:hover{border-color:var(--line)}
+#views button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+#views button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#photo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .6s}
+#photo.on{opacity:1}
+#views .sep{width:1px;background:var(--line);margin:6px 2px}
+#load{inset:0;margin:auto;width:min(360px,calc(100vw - 40px));height:max-content;padding:20px 22px}
+#load h2{margin:0 0 10px;font-size:18px;font-weight:600}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#load p{margin:10px 0 0;font-size:14px;color:var(--muted)}
+#note{left:14px;bottom:16px;padding:8px 12px;font-size:13px;color:var(--muted);max-width:300px}
+@media(max-width:760px){#help{display:none}#note{display:none}#title{right:14px}#views button{font-size:13px;min-height:36px;padding:0 8px}#views{gap:2px;padding:4px}#title p{display:none}}
+@media(max-width:1180px){#note{display:none}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Interactive 3D model of Liberty Chowk"></div>
+<img id="photo" alt="Full-quality render of the model from this view">
+<header id="title" class="panel">
+  <h1>Tapal Ice Tea &middot; Ae Ha DUBARA</h1>
+  <p>Liberty Chowk, Lahore &middot; 3D brand activation concept</p>
+</header>
+<aside id="help" class="panel"><b>Drag</b> to turn &middot; <b>Scroll / pinch</b> to zoom<br><b>Right-drag / two fingers</b> to move</aside>
+<nav id="views" class="panel" aria-label="Camera views" hidden>
+  <button data-cam="TP_Cam_Overview" aria-pressed="true">Overview</button>
+  <button data-cam="TP_Cam_Tower" aria-pressed="false">Building wrap</button>
+  <button data-cam="TP_Cam_Billboard" aria-pressed="false">3D billboard</button>
+  <button data-cam="TP_Cam_Bucket" aria-pressed="false">Ice bucket</button>
+  <button data-cam="TP_Cam_Fridge" aria-pressed="false">Tapal fridge</button>
+  <button data-cam="TP_Cam_Letters" aria-pressed="false">DUBARA letters</button>
+  <button data-cam="TP_Cam_Top" aria-pressed="false">Island from above</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button data-cam="LC_Cam_Drone" aria-pressed="false">Drone</button>
+  <button data-cam="LC_Cam_Street" aria-pressed="false">Street</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="photoBtn" aria-pressed="false">Full-quality picture</button>
+</nav>
+<p id="note" class="panel" hidden>Live 3D of the central 1.3 km, simplified to run in a browser. Press <b>Full-quality picture</b> to see the full Blender render from the same view.</p>
+<section id="load" class="panel" role="status" aria-live="polite">
+  <h2>Loading the model&hellip;</h2>
+  <div class="bar"><i id="barfill"></i></div>
+  <p id="loadtxt">Starting download (about 21 MB)</p>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/loaders/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+  const MODEL_URL = 'model-dubara.glb';
+  const stage = document.getElementById('stage');
+  const barfill = document.getElementById('barfill'), loadtxt = document.getElementById('loadtxt');
+  const loadBox = document.getElementById('load'), views = document.getElementById('views'), note = document.getElementById('note');
+  const fail = (msg) => { loadBox.querySelector('h2').textContent = 'Could not show the model'; loadtxt.textContent = msg; };
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  } catch (e) { fail('This browser could not start 3D graphics (WebGL).'); throw e; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.95;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  {
+    const cv = document.createElement('canvas'); cv.width = 2; cv.height = 256;
+    const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, '#7d9fc6'); gr.addColorStop(0.55, '#b9c9d8'); gr.addColorStop(0.8, '#dcdcd6'); gr.addColorStop(1, '#d9d3c6');
+    g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+    const tx = new THREE.CanvasTexture(cv); tx.encoding = THREE.sRGBEncoding;
+    scene.background = tx;
+  }
+  scene.fog = new THREE.Fog(0xc8d0d4, 450, 2400);
+  const camera = new THREE.PerspectiveCamera(45, 1, 1, 6000);
+  camera.position.set(260, 180, 260);
+
+  const hemi = new THREE.HemisphereLight(0xdfeaf7, 0x7d6c58, 0.7);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffe2c2, 2.3);
+  const az = THREE.MathUtils.degToRad(245), el = THREE.MathUtils.degToRad(28);
+  sun.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).multiplyScalar(600);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -260, right: 260, top: 260, bottom: -260, near: 50, far: 1600 });
+  sun.shadow.bias = -0.0006;
+  scene.add(sun, sun.target);
+
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.maxPolarAngle = THREE.MathUtils.degToRad(88);
+  controls.minDistance = 4;
+  controls.maxDistance = 2200;
+  controls.target.set(0, 0, 0);
+
+  const resize = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(h, 1);
+    camera.updateProjectionMatrix();
+  };
+  const ro = new ResizeObserver(resize);
+  ro.observe(stage);
+  resize();
+
+  const stops = {};
+  let anim = null;
+  const PHOTOS = { TP_Cam_Overview: 'photos/overview.jpg', TP_Cam_Tower: 'photos/building.jpg', TP_Cam_Billboard: 'photos/billboard.jpg',
+    TP_Cam_Bucket: 'photos/bucket.jpg', TP_Cam_Fridge: 'photos/fridge.jpg', TP_Cam_Letters: 'photos/letters.jpg', TP_Cam_Top: 'photos/island_top.jpg' };
+  const photo = document.getElementById('photo'), photoBtn = document.getElementById('photoBtn');
+  let current = null, photoOn = false;
+  const showPhoto = () => {
+    const url = photoOn && current && PHOTOS[current];
+    if (url) { if (photo.getAttribute('src') !== url) photo.src = url; photo.classList.add('on'); }
+    else photo.classList.remove('on');
+  };
+  photoBtn.addEventListener('click', () => {
+    photoOn = !photoOn; photoBtn.setAttribute('aria-pressed', String(photoOn));
+    if (photoOn && !current) goTo('TP_Cam_Overview'); else showPhoto();
+  });
+  const goTo = (name, instant) => {
+    const s = stops[name];
+    if (!s) return;
+    for (const b of views.querySelectorAll('button[data-cam]')) b.setAttribute('aria-pressed', String(b.dataset.cam === name));
+    current = name; photo.classList.remove('on');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (instant || reduce) {
+      camera.position.copy(s.pos); controls.target.copy(s.target); camera.fov = s.fov; camera.updateProjectionMatrix();
+      showPhoto();
+      return;
+    }
+    anim = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), f0: camera.fov, s };
+  };
+  views.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b && b.dataset.cam) goTo(b.dataset.cam);
+  });
+
+  // colours for materials that only exist as Blender node set-ups (they arrive white in the .glb)
+  const FIX = {
+    LC_Bark: ['#5b4634', 0.9], LC_Leaves: ['#4d6d2b', 0.85], LC_PalmLeaves: ['#5f7b2f', 0.8],
+    LC_Grass: ['#456a26', 0.95], LC_Hedge: ['#2d4a1d', 0.85], LC_FlowerBed: ['#74402d', 0.95],
+    LC_PoolTile: ['#2b88c6', 0.12], LC_Curb: ['#bab5ab', 0.8], LC_Concrete: ['#a8a399', 0.85],
+    LC_Line_white: ['#f2f2ee', 0.6], LC_Line_yellow: ['#e5b314', 0.6], LC_CarPaint: ['#ffffff', 0.35],
+    LC_RickshawPaint: ['#2f8a3a', 0.5], LC_Clothes: ['#56698c', 0.9],
+    LC_Billboard: ['#c9503a', 0.5, '#4a1a10'], LC_PoleBanner: ['#d6473a', 0.5, '#5a1a12'],
+    LC_Facade: ['#dcc9a8', 0.85, '#000000'], LC_Roof: ['#cfc6b8', 0.9], LC_Roof_001: ['#cfc6b8', 0.9],
+    
+    '40_bark': ['#5b4a3a', 0.95], '40_leaf': ['#6c7f3f', 0.9], '30_glass': ['#61768a', 0.25], '10_edging': ['#a39b8a', 0.9],
+    '10_wall_cream': ['#d6c9ad', 0.9], '10_wall_white': ['#e2ddd2', 0.9], '10_wall_grey': ['#a7a39b', 0.9],
+    '10_wall_brick': ['#8c4a34', 0.9], '10_wall_ochre': ['#b58a4c', 0.9], '10_gate_black': ['#1e1e1e', 0.6],
+    '10_gate_grey': ['#6b6b6b', 0.6], '10_gate_green': ['#2f5a3a', 0.6], '10_gate_maroon': ['#5c2020', 0.6]
+  };
+  // the web copy's tree leaves were thinned too far by decimation: give every broadleaf crown a clumpy canopy shell
+  const canopyCache = new Map();
+  const canopyFor = (geo) => {
+    if (canopyCache.has(geo.uuid)) return canopyCache.get(geo.uuid);
+    geo.computeBoundingBox();
+    const b = geo.boundingBox, size = new THREE.Vector3(), mid = new THREE.Vector3();
+    b.getSize(size); b.getCenter(mid);
+    const parts = [];
+    const lobes = [[0, 0, 0, 1], [0.32, 0.1, 0.18, 0.62], [-0.3, -0.12, 0.1, 0.6], [0.05, 0.3, -0.2, 0.58], [-0.1, -0.28, -0.15, 0.55]];
+    for (const [lx, lz, ly, r] of lobes) {
+      const g = new THREE.IcosahedronGeometry(1, 2);
+      const pos = g.attributes.position, v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i);
+        const n = 1 + 0.18 * Math.sin(v.x * 7.1 + v.y * 3.3) * Math.cos(v.z * 6.7 - v.y * 2.1);
+        v.multiplyScalar(r * n);
+        v.x = (v.x + lx) * size.x / 2.3; v.y = (v.y + ly) * size.y / 2.2; v.z = (v.z + lz) * size.z / 2.3;
+        pos.setXYZ(i, v.x + mid.x, v.y + mid.y, v.z + mid.z);
+      }
+      g.computeVertexNormals();
+      parts.push(g.toNonIndexed());
+    }
+    let n = 0; for (const g of parts) n += g.attributes.position.count;
+    const P = new Float32Array(n * 3), N = new Float32Array(n * 3); let o = 0;
+    for (const g of parts) { P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; }
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+    canopyCache.set(geo.uuid, out);
+    return out;
+  };
+  // windows, shop shutters and dirt painted on the plain building walls (the .glb keeps only each building's colour)
+  const addWindows = (m) => {
+    m.onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vWPos; varying vec3 vWNorm;')
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+          vec4 wp4 = vec4(transformed, 1.0);
+          #ifdef USE_INSTANCING
+            wp4 = instanceMatrix * wp4;
+          #endif
+          wp4 = modelMatrix * wp4; vWPos = wp4.xyz; vWNorm = normalize(mat3(modelMatrix) * objectNormal);`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vWPos; varying vec3 vWNorm;\nfloat h21(vec2 p){return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);}')
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          vec3 wn = normalize(vWNorm);
+          if (abs(wn.y) < 0.5) {
+            vec2 tg = normalize(vec2(-wn.z, wn.x));
+            float u = dot(vWPos.xz, tg);
+            float bh = h21(floor(vWPos.xz / 9.0));
+            if (vWPos.y > 4.4) {
+              float bay = 3.0 + 1.2 * bh;
+              float fl = (vWPos.y - 4.2) / 3.3, fy = fract(fl), fu = fract(u / bay);
+              float win = step(0.30, fy) * step(fy, 0.80) * step(0.20, fu) * step(fu, 0.80);
+              float hv = h21(vec2(floor(fl), floor(u / bay)) + bh * 17.0);
+              vec3 glass = mix(vec3(0.07, 0.085, 0.10), vec3(0.36, 0.38, 0.40), hv * hv);
+              diffuseColor.rgb = mix(diffuseColor.rgb, glass, win * 0.92);
+              float sill = step(0.80, fy) * step(fy, 0.86) * step(0.16, fu) * step(fu, 0.84);
+              diffuseColor.rgb *= 1.0 - 0.22 * sill;
+              float streak = step(0.86, fy) * step(0.2, fu) * step(fu, 0.8) * (1.0 - fy) * 4.0;
+              diffuseColor.rgb *= 1.0 - 0.18 * streak * hv;
+            } else if (vWPos.y > 0.25) {
+              float fu = fract(u / 4.2);
+              float shut = step(0.07, fu) * step(fu, 0.93) * step(vWPos.y, 3.1);
+              float lines = 0.85 + 0.15 * step(0.5, fract(vWPos.y * 6.0));
+              diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.20, 0.21, 0.22) * lines, shut * 0.75);
+              float band = step(3.2, vWPos.y) * step(vWPos.y, 4.15);
+              vec3 sc = vec3(h21(vec2(floor(u / 6.0), bh)), h21(vec2(bh, floor(u / 6.0))), h21(vec2(floor(u / 6.0) + 3.1, bh)));
+              diffuseColor.rgb = mix(diffuseColor.rgb, 0.25 + 0.7 * sc, band * 0.8);
+            }
+            diffuseColor.rgb *= 0.82 + 0.18 * smoothstep(0.0, 2.5, vWPos.y);
+          }`);
+    };
+    m.customProgramCacheKey = () => 'lc_windows';
+    m.needsUpdate = true;
+  };
+  const fixMaterials = (root) => {
+    const seen = new Set();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      for (const m of [].concat(o.material)) {
+        if (seen.has(m)) continue; seen.add(m);
+        if (m.transmission) { m.transmission = 0; m.needsUpdate = true; }   // see-through plastic and ice would cost a second render pass
+        if (m.name === '60_glass') {   // the giant glass of the pour sculpture: cheap see-through so the tea and ice inside show
+          m.transparent = true; m.opacity = 0.28; m.depthWrite = false; m.color.set('#e8f4f8'); m.roughness = 0.05; m.needsUpdate = true;
+        }
+        const isBld = /^30_(facade|filler_facade|trim|roof|glass)/.test(m.name);
+        if (m.vertexColors && !isBld) { m.vertexColors = false; m.needsUpdate = true; }
+        if (/^30_(facade|filler_facade)/.test(m.name)) addWindows(m);
+        const f = FIX[m.name] || FIX[m.name.replace('.', '_')];
+        if (!f) continue;
+        m.vertexColors = false; m.map = null;
+        m.color.set(f[0]); m.roughness = f[1]; m.metalness = 0;
+        if (f[2]) { m.emissive.set(f[2]); m.emissiveMap = null; m.emissiveIntensity = 1; }
+        m.needsUpdate = true;
+      }
+    });
+  };
+  const CARS = ['#f4f4f2', '#f4f4f2', '#c9ccd0', '#8d9298', '#1d1f22', '#9b1c1c', '#1f3e7a', '#d9d2c3'];
+  const tint = (im, name) => {
+    if (!im.isInstancedMesh) return;
+    const c = new THREE.Color();
+    for (let i = 0; i < im.count; i++) {
+      if (name === 'LC_CarPaint') c.set(CARS[(i * 7919) % CARS.length]);
+      else { const k = 0.82 + ((i * 2654435761) % 1000) / 1000 * 0.3; c.setRGB(k, k * (0.97 + ((i * 97) % 10) / 200), k * 0.95); }
+      im.setColorAt(i, c);
+    }
+    im.instanceColor.needsUpdate = true;
+  };
+
+  // turn many repeated trees, palms, cars and lamps into a few instanced draws so it stays smooth
+  const instance = (root) => {
+    root.updateMatrixWorld(true);
+    const groups = new Map();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const mk = Array.isArray(o.material) ? o.material.map((m) => m.uuid).join(',') : o.material.uuid;
+      const key = o.geometry.uuid + '|' + mk;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(o);
+    });
+    const out = new THREE.Group();
+    for (const list of groups.values()) {
+      const first = list[0];
+      const big = (first.name.startsWith('LC_') && !/Poles|Cables/.test(first.name)) || /^TP_banner/.test(first.name);
+      if (list.length < 3) {
+        for (const m of list) {
+          const c = new THREE.Mesh(m.geometry, m.material);
+          c.matrixAutoUpdate = false; c.matrix.copy(m.matrixWorld);
+          c.castShadow = !/Ground|Areas|Roads|Markings|Sidewalks|Median|TP_banner/.test(m.name);
+          c.receiveShadow = true;
+          out.add(c);
+        }
+        continue;
+      }
+      const leafy = !Array.isArray(first.material) && first.material.name === '40_leaf';
+      const im = new THREE.InstancedMesh(leafy ? canopyFor(first.geometry) : first.geometry, first.material, list.length);
+      list.forEach((m, i) => im.setMatrixAt(i, m.matrixWorld));
+      im.instanceMatrix.needsUpdate = true;
+      im.frustumCulled = false;
+      const mn = Array.isArray(first.material) ? '' : first.material.name;
+      if (/CarPaint/.test(mn)) tint(im, mn); else if (/leaf|leaves|frond|foliage|canopy|crown/i.test(mn)) tint(im, 'leaf');
+      im.castShadow = !big; im.receiveShadow = true;
+      out.add(im);
+    }
+    return out;
+  };
+
+  const readStops = (gltf) => {
+    gltf.scene.updateMatrixWorld(true);
+    for (const cam of gltf.cameras || []) {
+      let name = cam.name || (cam.parent && cam.parent.name) || '';
+      if (!/_Cam_/.test(name) && cam.parent) name = cam.parent.name;
+      const pos = new THREE.Vector3(), dir = new THREE.Vector3();
+      cam.getWorldPosition(pos); cam.getWorldDirection(dir);
+      let dist = dir.y < -0.05 ? -pos.y / dir.y : 120;
+      dist = Math.min(Math.max(dist, 20), 900);
+      const fov = cam.isPerspectiveCamera ? Math.min(Math.max(cam.fov, 30), 75) : 45;
+      stops[name.replace(/\.\d+$/, '')] = { pos, target: pos.clone().addScaledVector(dir, dist), fov };
+    }
+  };
+
+  const start = (buf) => {
+    loadtxt.textContent = 'Unpacking the model (can take up to a minute on a slow laptop)…';
+    const gl = new THREE.GLTFLoader();
+    const draco = new THREE.DRACOLoader();
+    draco.setDecoderPath('./'); draco.setDecoderConfig({ type: 'js' });   // decoder ships beside the page
+    gl.setDRACOLoader(draco);
+    gl.parse(buf, '', (gltf) => {
+      readStops(gltf);
+      fixMaterials(gltf.scene);
+      scene.add(instance(gltf.scene));
+      loadBox.hidden = true; views.hidden = false; note.hidden = false;
+      if (stops.TP_Cam_Overview) goTo('TP_Cam_Overview', true);
+      for (const b of views.querySelectorAll('button[data-cam]')) if (!stops[b.dataset.cam]) b.hidden = true;
+    }, (err) => fail('The model file could not be read: ' + (err && err.message ? err.message : 'unknown error')));
+  };
+
+  (async () => {
+    try {
+      const res = await fetch(MODEL_URL);
+      if (!res.ok) throw new Error('download failed (' + res.status + ')');
+      const total = Number(res.headers.get('Content-Length')) || 17100000;
+      const reader = res.body.getReader();
+      const parts = []; let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        const full = Math.max(total, 21169364);   // the server may compress in transit, so its size can be below the real file's
+        barfill.style.width = Math.min(100, got / full * 100).toFixed(1) + '%';
+        loadtxt.textContent = Math.min(100, Math.round(got / full * 100)) + '% loaded';
+      }
+      const buf = new Uint8Array(got); let o = 0;
+      for (const p of parts) { buf.set(p, o); o += p.length; }
+      start(buf.buffer);
+    } catch (e) { fail('The model could not be downloaded: ' + e.message); }
+  })();
+
+  const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const tick = () => {
+    if (anim) {
+      const t = Math.min(1, (performance.now() - anim.t0) / 1400);
+      const k = ease(t);
+      camera.position.lerpVectors(anim.p0, anim.s.pos, k);
+      controls.target.lerpVectors(anim.q0, anim.s.target, k);
+      camera.fov = anim.f0 + (anim.s.fov - anim.f0) * k; camera.updateProjectionMatrix();
+      if (t >= 1) { anim = null; showPhoto(); }
+    }
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  };
+  controls.addEventListener('start', () => {
+    anim = null; current = null; photo.classList.remove('on');
+    for (const b of views.querySelectorAll('button[data-cam]')) b.setAttribute('aria-pressed', 'false');
+  });
+  tick();
+}
+</script>
+</body>
+</html>
