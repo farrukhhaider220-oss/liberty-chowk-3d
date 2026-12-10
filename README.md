@@ -1,7 +1,6 @@
-# Liberty Chowk, Lahore: 3D model
+# Liberty Chowk, Lahore: 3D activation concepts
 
-An interactive 3D model of Liberty Chowk and Main Boulevard Gulberg, Lahore, with a concept for a Tapal Ice Tea brand activation (TAPAL ICE TEA landmark sign, giant bottles, pour sculpture, Chill Zone, pole banners and billboards).
+- Tapal Ice Tea, "Ae Ha DUBARA" (this page): https://farrukhhaider220-oss.github.io/liberty-chowk-3d/
+- Coca-Cola Blāk x Basant: https://farrukhhaider220-oss.github.io/liberty-chowk-3d/blak/
 
-Open the live page: https://farrukhhaider220-oss.github.io/liberty-chowk-3d/
-
-Concept visualisation: renders and model of a proposal, not photographs.
+Concept visualisations: renders and models of proposals, not photographs.
