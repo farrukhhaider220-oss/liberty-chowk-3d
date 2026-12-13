@@ -62,8 +62,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 <nav id="views" class="panel" aria-label="Camera views" hidden>
   <button data-cam="BK_Cam_Overview" aria-pressed="true">Overview</button>
   <button data-cam="BK_Cam_Sign" aria-pressed="false">Brand sign</button>
+  <button data-cam="BK_Cam_AmbA" aria-pressed="false">Ambassador billboard</button>
+  <button data-cam="BK_Cam_AmbB" aria-pressed="false">Ambassador billboard 2</button>
+  <button data-cam="BK_Cam_Poles" aria-pressed="false">Pole posters</button>
   <button data-cam="BK_Cam_Kites" aria-pressed="false">Giant kites &amp; charkhi</button>
-  <button data-cam="BK_Cam_Stall" aria-pressed="false">Blāk stall</button>
   <button data-cam="BK_Cam_Cans" aria-pressed="false">Giant can &amp; bottle</button>
   <button data-cam="BK_Cam_Chains" aria-pressed="false">Kite chains</button>
   <button data-cam="BK_Cam_Top" aria-pressed="false">Island from above</button>
@@ -85,7 +87,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-  const MODEL_URL = 'model-v2.glb';
+  const MODEL_URL = 'model-v4.glb';
   const stage = document.getElementById('stage');
   const barfill = document.getElementById('barfill'), loadtxt = document.getElementById('loadtxt');
   const loadBox = document.getElementById('load'), views = document.getElementById('views'), note = document.getElementById('note');
@@ -147,7 +149,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
 
   const stops = {};
   let anim = null;
-  const PHOTOS = { BK_Cam_Overview: 'photos/overview.jpg', BK_Cam_Sign: 'photos/sign.jpg', BK_Cam_Kites: 'photos/kites.jpg', BK_Cam_Stall: 'photos/stall.jpg',
+  const PHOTOS = { BK_Cam_Overview: 'photos/overview.jpg', BK_Cam_Sign: 'photos/sign.jpg', BK_Cam_Kites: 'photos/kites.jpg', BK_Cam_AmbA: 'photos/amb_a.jpg', BK_Cam_AmbB: 'photos/amb_b.jpg', BK_Cam_Poles: 'photos/poles.jpg',
     BK_Cam_Cans: 'photos/can.jpg', BK_Cam_Chains: 'photos/chains.jpg', BK_Cam_Top: 'photos/island_top.jpg' };
   const photo = document.getElementById('photo'), photoBtn = document.getElementById('photoBtn');
   let current = null, photoOn = false;
@@ -381,7 +383,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system
         const { done, value } = await reader.read();
         if (done) break;
         parts.push(value); got += value.length;
-        const full = Math.max(total, 20302404);   // the server may compress in transit, so its size can be below the real file's
+        const full = Math.max(total, 21405472);   // the server may compress in transit, so its size can be below the real file's
         barfill.style.width = Math.min(100, got / full * 100).toFixed(1) + '%';
         loadtxt.textContent = Math.min(100, Math.round(got / full * 100)) + '% loaded';
       }
